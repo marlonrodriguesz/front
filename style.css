@@ -1,0 +1,416 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+body.carrinho-aberto {
+    overflow: hidden;
+}
+
+header {
+    background-color: #343a40;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+nav a {
+    color: #ffc107;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover,
+nav a:focus {
+    background-color: #ffc107;
+    color: #343a40;
+}
+
+#carrinho-info {
+    font-size: 1.1em;
+    background-color: #495057;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+.buttonCarrinho {
+    background-color:#495057;
+    padding: 10px ;
+}
+
+#fundo-carrinho {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(17, 24, 39, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 10;
+    backdrop-filter: blur(2px);
+}
+
+#fundo-carrinho.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+main {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.acoes-usuario {
+    text-align: center;
+    margin-bottom: 30px;
+    display: flexbox;
+    padding: 40px 0 0;
+    border-radius: 20px;
+}
+
+#mensagem-feedback {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #28a745;
+    min-height: 20px;
+}
+
+
+.cursos-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 25px;
+}
+
+
+.card {
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    color: #0056b3;
+}
+
+.card p {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.preco {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #28a745;
+    margin: 15px 0;
+}
+
+button {
+    margin-top: auto;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+button:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+.carrinho{
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(420px, 92vw);
+    height: 100vh;
+    background-color: #f8fafc;
+    border-left: 1px solid #dee2e6;
+    padding: 0;
+    box-shadow: -12px 0 30px rgba(0,0,0,0.22);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 11;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.carrinho.aberto {
+    transform: translateX(0);
+}
+.carrinho-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 22px 18px;
+    background-color: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+.carrinho-topo-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.carrinho h2 {
+    color: #1f2937;
+    font-size: 1.45em;
+    margin-bottom: 0;
+}
+.carrinho-topo-texto span {
+    color: #6b7280;
+    font-size: 0.92em;
+}
+.carrinho-contador {
+    margin: 18px 20px 0;
+    padding: 12px 14px;
+    border: 1px solid #d9eadf;
+    border-radius: 8px;
+    background-color: #effaf3;
+    color: #374151;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.carrinho-contador strong {
+    min-width: 32px;
+    height: 28px;
+    border-radius: 999px;
+    background-color: #198754;
+    color: white;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+#lista-carrinho{
+    list-style: none;
+    margin: 0;
+    padding: 18px 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+.item-carrinho {
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 18px rgba(31, 41, 55, 0.08);
+}
+.carrinho-vazio {
+    min-height: 170px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    background-color: white;
+    color: #6b7280;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    padding: 24px;
+}
+.carrinho-vazio strong {
+    color: #1f2937;
+    font-size: 1.05em;
+}
+
+.info-carrinho {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-carrinho strong {
+    font-size: 1.1em;
+    color: #1f2937;
+}
+
+.info-carrinho span {
+    color: #555;
+}
+
+.info-carrinho p {
+    font-weight: bold;
+    color: #28a745;
+    margin: 0;
+}
+
+.total {
+    font-size: 1.25em;
+    font-weight: bold;
+    color: #1f2937;
+    text-align: left;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.carrinho-rodape {
+    border-top: 1px solid #e5e7eb;
+    padding: 18px 20px 22px;
+    margin-top: auto;
+    background-color: white;
+    box-shadow: 0 -8px 18px rgba(31, 41, 55, 0.06);
+}
+.btn-comprar {
+    width: 100%;
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: #198754;
+    box-shadow: 0 8px 16px rgba(25, 135, 84, 0.25);
+    font-size: 1.05em;
+    letter-spacing: 0;
+}
+.btn-comprar:hover {
+    background-color: #146c43;
+}
+.btn-comprar:disabled {
+    background-color: #9ca3af;
+    box-shadow: none;
+}
+.btn-remover {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    margin: 0 0 0 auto;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-remover:hover {
+    background-color: #b02a37;
+}
+.btn-fechar-carrinho {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    font-size: 1.4em;
+    line-height: 1;
+}
+.btn-fechar-carrinho:hover {
+    background-color: #e5e7eb;
+}
+
+footer {
+    
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+.busca-cursos{
+    margin-bottom: 25px;
+}
+#busca-aula{
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 1em;
+}
+.destaque{
+    background-color: #f7fbff;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+.destaque h2 {
+    color: #198754;
+}
+.card-interativo{
+    cursor: pointer;
+}
+.progresso-estudos{
+      background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.barra-progresso {
+    width: 100%;
+    height: 18px;
+    background-color: #dee2e6;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+#progresso {
+    width: 0%;
+    height: 100%;
+    background-color: #28a745;
+    transition: width 0.3s;
+}
+@media (min-width: 768px) {
+    .cursos-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+@media (min-width: 1024px) {
+    .cursos-grid {
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}

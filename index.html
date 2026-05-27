@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Estudos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1 id="titulo-plataforma">Vitrine de Cursos</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Início</a></li>
+                <li><a href="#">Todos os Cursos</a></li>
+                <li><a href="#">Meu Perfil</a></li>
+            </ul>
+        </nav>
+        <div id="carrinho-info">
+            <button class="buttonCarrinho" onclick="abrirCarrinho()" aria-controls="carrinho-lateral">
+                🛒 Carrinho: <span id="contador-carrinho">0 item(ns)</span>
+            </button>
+        </div>
+    </header>
+
+    <div id="fundo-carrinho" onclick="fecharCarrinho()"></div>
+
+    <aside class="carrinho" id="carrinho-lateral">
+        <div class="carrinho-topo">
+            <div class="carrinho-topo-texto">
+                <h2>Meu carrinho</h2>
+                <span>Confira seus cursos selecionados</span>
+            </div>
+            <button class="btn-fechar-carrinho" onclick="fecharCarrinho()" aria-label="Fechar carrinho">×</button>
+        </div>
+
+        <p class="carrinho-contador">
+            Itens selecionados
+            <strong id="total-itens">0</strong>
+        </p>
+
+        <ul id="lista-carrinho"></ul>
+
+        <div class="carrinho-rodape">
+            <p class="total">
+                Total: R$ <span id="total-carrinho">0.00</span>
+            </p>
+
+            <button class="btn-comprar" id="btn-comprar" onclick="comprarCursos()">Comprar agora</button>
+        </div>
+    </aside>
+
+    <main>
+        <section class="busca-cursos">
+            <input id="busca-aula" type="text" placeholder="Pesquisar Curso">
+        </section>
+
+        <section class="cursos-grid">
+
+            <article class="card card-curso">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt6nToMUGtuU9o0ozuryIW4wM0RMoc-_neuA&s"
+                    alt="imgHtmleCSS">
+                <h2>HTML5 e CSS3 para Iniciantes</h2>
+                <p class="instrutor">Instrutora: Flávia Martins</p>
+                <p class="avaliacao">⭐⭐⭐⭐⭐ (4.9)</p>
+                <p class="carga-horaria">Carga horária: 40h</p>
+                <p class="preco" id="preco-1">R$ 150.00</p>
+                <button id="btn-curso-1" onclick="adicionarAoCarrinho(1)">Adicionar ao carrinho</button>
+            </article>
+
+
+            <article class="card card-curso">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlGdAXqFAzC873pjFmVEOqdpot0I2nRqwxMA&s"
+                    alt="imgJS">
+                <h2>JavaScript Moderno</h2>
+                <p class="instrutor">Instrutor: Kauâ Antônio</p>
+                <p class="avaliacao">⭐⭐⭐⭐ (4.7)</p>
+                <p class="carga-horaria">Carga horária: 60h</p>
+                <p class="preco" id="preco-2">R$ 200.00</p>
+                <button id="btn-curso-2" onclick="adicionarAoCarrinho(2)">Adicionar ao carrinho</button>
+            </article>
+
+
+            <article class="card card-curso">
+                <img src="https://usemobile.com.br/wp-content/uploads/2022/08/react-native-logo.png" alt="imgReact">
+                <h2>React JS Avançado</h2>
+                <p class="instrutor">Instrutor: Davidson Cupertino</p>
+                <p class="avaliacao">⭐⭐⭐⭐⭐ (5.0)</p>
+                <p class="carga-horaria">Carga horária: 50h</p>
+                <p class="preco" id="preco-3">R$ 250.00</p>
+                <button id="btn-curso-3" onclick="adicionarAoCarrinho(3)">Adicionar ao carrinho</button>
+            </article>
+        </section>
+
+        <section class="progresso-estudos">
+            <p>Aulas concluídas: <span id="aulas-concluidas">0</span></p>
+
+            <div class="barra-progresso">
+                <div id="progresso"></div>
+            </div>
+        </section>
+
+        <section class="acoes-usuario">
+            <button id="btn-desconto" onclick="aplicarDesconto()">Aplicar Cupom de 10% de Desconto</button>
+            <p id="mensagem-feedback"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Plataforma de Estudos Dom Helder - Ciência da Computação</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
